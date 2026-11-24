@@ -12,7 +12,7 @@
     margin-top: 0.5vh;
     border-radius: 0.5vh;
     border: 0.1vh solid var(--highlight);
-    box-shadow: 0px 0px 1vh var(--highlightshadow);
+    box-shadow: 0 0 1vh var(--highlightshadow);
     background-color: var(--background); /*for transparent images*/
     overflow: hidden;
 }
@@ -28,7 +28,7 @@
     vertical-align: middle;
     border-bottom: 0.1vh solid var(--highlight);
     width: 100%;
-    box-shadow: 0px 0px 0.5vh var(--highlightshadow);
+    box-shadow: 0 0 0.5vh var(--highlightshadow);
     user-select: none;
 }
 
@@ -97,7 +97,7 @@
   opacity: 0.6;
 }
 
-@media (max-width: 1250px) { /*mobile, scales it to 100% width*/
+@media (aspect-ratio < 4 / 5) { /*mobile, scales it to 100% width*/
     .artflexbox p {
         font-size: 1.5vw; /*this works well enough!!*/
     }

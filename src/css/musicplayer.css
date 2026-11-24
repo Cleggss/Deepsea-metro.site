@@ -228,6 +228,7 @@ body {
     color: rgba(0, 172, 104, 1);
     opacity: 0.35;
     mix-blend-mode: saturation;
+    font-family: nindot;
 }
 
 .footer a:hover {
@@ -249,5 +250,4 @@ body {
     .mobilewarning {
         display: block;
     }
-
 }

@@ -1,0 +1,233 @@
+body {
+  margin-top: 0;
+  font-family: nindot, helvetica;
+  color: var(--textcol);
+  text-shadow: 0.14vh 0.14vh rgba(0, 113, 151, 0.5), 0 0 0.2vh currentColor, -0.14vh -0.14vh rgba(255, 0, 255, 0.2); /*undoing styling, since this scales like the regular part of the site*/
+}
+
+footer {
+  position: fixed;
+}
+
+.center { /*centers completely*/
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  height: 100svh;
+  width: 100vw; /*undoing*/
+  overflow: hidden;
+}
+
+.mainarea {
+  width: 78vw;
+  height: 89vh; /*vh and not % to not conflict with svh*/
+  perspective: 100vh; /*if you're looking on a like 200px tall monitor thats lwk on you*/
+  perspective: 100svh; /*i love the svh unit!*/
+  display: flex;
+  justify-content: space-between;
+}
+
+.navigation {
+  width: 16%;
+  transform: rotateY(19deg);
+  border: 0.75vh ridge #747474;
+  box-shadow: 0 0 2vh rgba(11, 11, 11, 0.25);
+  background-image: url("/images/cqstyle/MRNpattern.png");
+  background-size: 128px;
+  background-blend-mode: darken;
+  background-color: rgba(17, 66, 70, 0.35);
+  overflow: hidden;
+  font-size: 2.5vh;
+}
+
+.navigation a, .navigation button {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 2vh;
+  overflow: hidden;
+}
+
+.navigation a {
+  height: 6vh;
+  background-color: #606060;
+  border-top: 0.375vh solid #747474;
+  border-left: 0.375vh solid #747474;
+  border-right: 0.375vh solid #4d4d4d;
+  border-bottom: 0.375vh solid #4d4d4d;
+  color: black;
+  text-shadow: none;
+  text-decoration: none;
+}
+
+.navigation button {
+  height: 4vh;
+  box-shadow: 0 0 0.7vh var(--highlightshadow), inset 0 0 0.2vh var(--highlightshadow);
+  background-color: var(--backgroundgreen);
+  border: 0.1vh solid var(--highlight);
+  border-top: none;
+  border-left: none;
+  border-right: none; /*these all NEED to be specified, cause its on buttons*/
+  overflow: hidden;
+  font-family: nindot, helvetica;
+  text-shadow: inherit;
+  color: var(--navlink);
+}
+
+.navigation section button:first-of-type {
+  border-top: 0.1vh solid var(--highlight);
+}
+
+.navigation button:hover {
+  box-shadow: 0 0 1.2vh var(--highlightshadowhover), inset 0 0 0.4vh var(--highlightshadowhover);
+  background-color: var(--backgroundgreenhover);
+}
+
+.navigation a:hover, .navigation button:hover {
+  font-weight: bold;
+}
+
+.navigation button:hover, .navigation button:active {
+  color: var(--navlinkactive);
+}
+
+.navigation a:active {
+  border-top: 0.375vh solid #4d4d4d;
+  border-left: 0.375vh solid #4d4d4d;
+  border-right: 0.375vh solid #747474;
+  border-bottom: 0.375vh solid #747474;
+}
+
+.navigation .buttonactive {
+  background-color: var(--backgroundgreenhover);
+  color: white;
+}
+
+.navigation .buttonactive:hover, .navigation .buttonactive:active {
+  color: white;
+}
+
+.messages {
+  width: 80%;
+  transform: rotateY(-5deg);
+  border: 0.75vh ridge #747474;
+  box-shadow: 0 0 2vh rgba(11, 11, 11, 0.25);
+  background-image: url("/images/memstyle/MRNpatterndim.png");
+  background-size: 128px;
+  background-blend-mode: darken;
+  background-color: rgba(0, 70, 59, 0.35);
+  font-size: calc(1.6vh + 6px); /*not as drastic scaling, stays similar, but can still zoom*/
+  line-height: 1.3;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.msgcontent:first-of-type { /*the placeholder message*/
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  font-family: blitzbold, helvetica;
+}
+
+.chatlog div { /*spacing for the chatlogs*/
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+
+/*translation underlay*/
+
+.translatetext {
+  position: relative;
+}
+
+.translatetext::before { /*translated text underlay*/
+  content: attr(data-content);
+  color: var(--bluealthighlight);
+  opacity: 0.1;
+  position: absolute;
+  top: 0.4em;
+  z-index: -1;
+}
+
+.deepseatext::before {
+  font-family: deepsea, blitzbold, 'courier new';
+  top: 0.25em;
+  font-size: 0.92em;
+}
+
+.octariantext::before {
+  font-family: octarian, blitzbold, 'courier new';
+}
+
+.inklishtext::before {
+  font-family: inklish, blitzbold, 'courier new';
+}
+
+/*text specific stuff below*/
+
+i {
+  font-family: inherit;
+}
+
+h2, h3 {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin-top: 0.2em;
+  margin-bottom: 0.2em;
+  white-space: pre; /*for the spaces to actually show in the titles*/
+}
+
+h2 { /*h3 styling can just be carried forward*/
+  color: var(--highlight);
+  font-size: 1.25em;
+}
+
+h2::before, h2::after, h3::before, h3::after {
+  content: "";
+  flex: 1;
+  border-bottom: 0.1vh solid currentcolor;
+}
+
+h2::before, h3::before {
+  margin-right: 0.5em;
+}
+
+h2::after, h3::after {
+  margin-left: 0.5em;
+}
+
+/*mobile stuff*/
+
+@media (aspect-ratio > 21 / 9) { /*widescreen fix*/
+  .mainarea {
+    width: 65vw;
+  }
+}
+
+@media (aspect-ratio < 8 / 5.5) { /*slight tweak, looks better, just before 1:1*/
+  .mainarea {
+    width: 89vw;
+  }
+}
+
+@media (aspect-ratio < 1 / 1) { /*scales it to 100% width*/
+  .mainarea {
+    width: 100vw; /*when you're JUST outside of mobile, but this works really well regardless*/
+  }
+}
+
+@media (aspect-ratio < 4 / 5) { /*mobile*/
+  .navigation {
+    width: 18%;
+  }
+
+  .messages {
+    width: 82%;
+  }
+}

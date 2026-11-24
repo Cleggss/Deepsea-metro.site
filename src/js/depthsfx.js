@@ -7,7 +7,7 @@ document.querySelectorAll("a:not(.navareastation a):not(.flex4button):not(footer
     });
 });
 
-document.querySelectorAll(".navareastation a").forEach((el) => { //navbar area
+document.querySelectorAll(".navareastation a, .navigation button").forEach((el) => { //navbar area
     el.addEventListener("mouseenter", () => { //"mouseenter"
       playSound("navhoversfx");
     });

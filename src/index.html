@@ -9,13 +9,14 @@ randomscript:
   const textSelect= [
       "[Bedman, Xrd] \"We talk about 'survival of the fittest' a lot but all that really means is the skilled live and the unskilled die. Since you're clearly in that second group, maybe pick your fights a bit more carefully? Do you understand what I'm saying? It's never going to matter how much you 'want it' when you're up against someone who can kill you with a sneeze.\"",
       "[Bedman, Xrd] \"Good. The story is finally moving forward. This planet's history is about to change dramatically--perhaps as much as it did on the day it was created. The Crusade and that silly resurrection will only be a tiny blip on the radar. All boundaries will be abandoned, all shortcomings mended, and all fiction remedied. Incompetence will be met with standards, cheaters will be oppressed by freedom, and the discontent will be trampled upon. The irrational and temporizing behavior that has destroyed our world with be consigned to history, and the World of Absolution will begin! The only remaining problem is That Man. He may not have appeared on stage, but he knows the cast, crew, and lines far too well. If he decides to interrupt our plans, it could undo the work we've done. Which is why I fervently hope the Conclave's plans continue unimpeded...at least for now. Whoops, almost time for me to go. My client doesn't like agents who can't deliver. ...A housecat only knows the world its master lets it know. Its freedom has been taken away. So should that cat be dissatisfied to know only a fraction of the world? A stray cat, however, may have to fight for survival every day of its life. An exhausting battle. ...But every possibility is open to the stray. The definition of happiness, of course, varies from person to person, but what this world lacks is awareness. Well then? Wouldn't YOU agree with that assessment?\"",
-      "protip; flies move up and down much faster than they do sideways, you can swat them pretty easily by clapping from the top instead of the sides, follow this site for more bug tips",
+      "It took me ten years to find the answer to something, I forgot about it in two seconds.  I don't have anything that's really important to me, That's why everything is beautiful.",
       "hands and knees please stop hosting things on imgur",
       "She'll smile, and sings a song. Sweet voice & Melty Blood.",
       "Happiness issued plenty! It will soon turn out al-right!",
       "Warm in the day, have a good time. Cool in the night, have a good time. That's what I'll keep on saying till I lose my mind. Feel like a bird in the sea breeze. Shine like the moon in the night sky. Can you believe that till the end of your life?",
       "WELCOME TO THE NEXT LEVEL...",
-      "[Cleggs, Post ranked match] \"becAUSEEE IT COMBOS INTO THIS ??? AND YOU CAN JUST SET UP 2 BALLS FOR THE PRICE OF 25% OF THE ENEMYS HEALTHBAR ((ME)) (((MY HEALTHBAR))) ((((IM BEING ROBBED)))\"",
+      "Deep inside my mind, I didn't compromise just for the love. Deep inside my mind, believing your words",
+      "Every dead body that is not exterminated, gets up and kills, the people it kills get up and kill."
     ];
     
     function getRandomText() {
@@ -37,10 +38,10 @@ linknum: 1
     <div class="mainpoem">
       <img src="/images/cqstyle/index/poem.png" alt="Pale summer moonlight shimmers on the seafloor. An octopus, unaware that dawn will bring capture, Rests within a trap, dreaming fleeting dreams...">
     </div>
-    <div class="mainabout">
+    <div class="mainabout cqbox">
       <h1>Welcome to the Deepsea Metro.</h1>
       <p>
-        PART 2 OF THE SITE REWORK!! ive finally finished the base styling as of writing this, (i've split it across yet another update also so i'm afraid you'll have to wait for the lore a bit longer!), IF i could ask you all to allow autoplay on the site itd rlly help, the only sfx played on the site is for navigating and with an optional musicplayer pop-out, i'll never play uncomfortably loud noises or any of that, you can also disable the sfx if you want with a handy button in the top right...
+        part 3(?) of the site update,, i've went back and redone like a majority of the styling code, the contrast is better and ive improved basically everything so it should now load faster too! as usual some new content and pages,,, ive sidelined mobile support for this update but that might be next update, i'm not sure, be there anyway
       </p>
       <p>
         I should probably think of an index besides my frontpage too, but i should probably think of a better solution that gives the site some extra mood,,, link it to the metro itself and everything im not sure
@@ -131,7 +132,7 @@ linknum: 1
         color: var(--navlink); /*text colour*/
         border-right: 0.1vh solid var(--highlight); /*each link in buttons gets a border, this is just styling*/
         border-top: 0.1vh solid var(--highlight); /*each link gets a border-top...*/
-        box-shadow: 0px 0px 0.5vh var(--highlightshadow); /*regular box shadow*/
+        box-shadow: 0 0 0.5vh var(--highlightshadow); /*regular box shadow*/
       }
       
       #scrollgallery #gallery_buttons a:first-child {
@@ -140,7 +141,7 @@ linknum: 1
       
       #scrollgallery #gallery_buttons a:hover { /*on hover, this is just styling*/
         color: var(--navlinkactive); /*text colour*/
-        box-shadow: 0px 0px 1.2vh var(--highlightshadow); /*amplified box shadow on hover*/
+        box-shadow: 0 0 1.2vh var(--highlightshadow); /*amplified box shadow on hover*/
       }
     
       #scrollgallery #gallery_buttons img {
@@ -153,7 +154,7 @@ linknum: 1
         width: 80%; /*77% of area, don't need to specify a minimun here*/
         overflow: hidden;
         position: relative; /*neccesary to keep scrolling stable and smooth*/
-        box-shadow: 0px 0px 0.5vh var(--highlightshadow); /*styling*/
+        box-shadow: 0 0 0.5vh var(--highlightshadow); /*styling*/
       }
     
       #scrollgallery #slides { /*slides element, unsure if neccesary*/
@@ -176,7 +177,7 @@ linknum: 1
         bottom: 0;
       }
       
-      @media (max-width: 1250px) { /*mobile styling, shouldn't be neccesary this is just so it looks nice for my situation.*/
+      @media (aspect-ratio < 4 / 5) { /*mobile, uneccesary*/
       
         #scrollgallery #gallery_navigation { /*flex item for navigation*/
           width: 23%; /*to stop flex overflowing*/
@@ -188,7 +189,7 @@ linknum: 1
         }
       }
     </style>
-    <div id="scrollgallery" class="maincarousel"> 
+    <div id="scrollgallery" class="maincarousel cqbox"> 
       <div id="gallery_navigation">
         <div id="gallery_buttons_wrapper">
           <div id="gallery_buttons">
@@ -355,7 +356,7 @@ linknum: 1
         </div>
       </div>
     </div>
-    <div class="mainsidebar">
+    <div class="mainsidebar cqbox">
       <div class="mainsidebarhead"><img src="/images/FRONTPAGE.gif" alt="My OC, Mako"><div class="nametitle">Cleggs</div></div>
       <div class="mainsidebarbody">
         <i>"bleghhh"</i>
@@ -384,7 +385,7 @@ linknum: 1
           </div>
         </div>
         <div class="mainsidebarbuttons">
-        <a href="https://88x31.lol" target="_blank"><img src="https://88x31.lol/counter11.gif" alt="88x31 Counter"></a>
+        <a href="https://88x31.lol" target="_blank" rel="strict-origin-when-cross-origin"><img src="https://88x31.lol/counter11.gif" alt="88x31 Counter"></a>
         <a href="/images/deepseabutton.gif" download><img src="/images/deepseabutton.gif" alt="Deepsea Metro"></a>
         </div>
         <textarea readonly><a href="https://cleggs.neocities.org/" target="_blank"><img src="host the image yourself!" alt="Deepsea Metro"></a></textarea>
@@ -393,7 +394,7 @@ linknum: 1
   </div>
   <div class="mainvr"></div>
   <div class="mainright">
-    <div class="testimonials"> <!--this is from https://bungle.online/home! i've worked this slightly to reduce the choppiness but still check their stuff out-->
+    <div class="testimonials cqbox"> <!--this is from https://bungle.online/home! i've worked this slightly to reduce the choppiness but still check their stuff out-->
       <div class="chattitle">hostages</div>
       <div class="testimonialsinner">
         <div class="testimonialmarquee">
@@ -463,9 +464,9 @@ linknum: 1
               </div>
               <hr>
               <div class="hostage">
-                <div class="hostageprofileimg"><img src="/images/cqstyle/index/hostages/solbadguy.jpg" alt="Sol badguy"></div>
+                <div class="hostageprofileimg"><img src="/images/cqstyle/index/hostages/ventiz.jpg" alt="Ventiz"></div>
                 <div class="hostagewords">
-                  im sol bad guy
+                  fly my pigeon!!! get me food!!
                 </div>
               </div>
               <hr>
@@ -535,9 +536,9 @@ linknum: 1
               </div>
               <hr>
               <div class="hostage">
-                <div class="hostageprofileimg"><img src="/images/cqstyle/index/hostages/solbadguy.jpg" alt="Sol badguy"></div>
+                <div class="hostageprofileimg"><img src="/images/cqstyle/index/hostages/ventiz.jpg" alt="Ventiz"></div>
                 <div class="hostagewords">
-                  im sol bad guy
+                  fly my pigeon!!! get me food!!
                 </div>
               </div>
               <hr>
@@ -546,7 +547,7 @@ linknum: 1
         </div>
       </div>
     </div>
-    <div class="webrings">
+    <div class="webrings cqbox">
       webrings (theres none yet but id like to figure out how to join them...)
       <br>
       <br>/

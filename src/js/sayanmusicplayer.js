@@ -40,22 +40,58 @@ let track_list = [
     path: "https://files.catbox.moe/iv0sr0.mp3"
   },
   {
+    name: "#5 thirsty",
+    artist: "Dedf1sh",
+    image: "/images/musicplayer/dedf1sh.jpg",
+    path: "https://files.catbox.moe/n6uamp.mp3"
+  },
+  {
+    name: "#1 progress",
+    artist: "Dedf1sh",
+    image: "/images/musicplayer/dedf1sh.jpg",
+    path: "https://files.catbox.moe/vowlbo.mp3"
+  },
+  {
     name: "Hyper Diver",
     artist: "Anxiety Society",
     image: "/images/musicplayer/anxietysociety.jpg",
     path: "https://files.catbox.moe/j68au4.mp3"
   },
   {
-    name: "Θrder Square Subjug8",
-    artist: "Free Association",
-    image: "/images/musicplayer/freeassociation.jpg",
-    path: "https://files.catbox.moe/41ial0.mp3"
+    name: "#11 above",
+    artist: "Dedf1sh",
+    image: "/images/musicplayer/dedf1sh.jpg",
+    path: "https://files.catbox.moe/4uw9xf.mp3"
+  },
+  {
+    name: "Whirlpool tune",
+    artist: "On the clock",
+    image: "/images/musicplayer/ontheclock.jpg",
+    path: "https://files.catbox.moe/tpa951.mp3"
   },
   {
     name: "Deepsea Metro Central station",
     artist: "Deepsea",
     image: "/images/musicplayer/spl.jpg",
     path: "https://files.catbox.moe/s0bvwx.mp3"
+  },
+  {
+    name: "Two Shadows in the Sun",
+    artist: "Wash Out",
+    image: "/images/musicplayer/washout.jpg",
+    path: "https://files.catbox.moe/qhgfvv.mp3"
+  },
+  {
+    name: "Octo canyon",
+    artist: "Turquoise October",
+    image: "/images/musicplayer/turquoiseoctober.jpg",
+    path: "https://files.catbox.moe/pv633u.mp3"
+  },
+  {
+    name: "Θrder Square Subjug8",
+    artist: "Free Association",
+    image: "/images/musicplayer/freeassociation.jpg",
+    path: "https://files.catbox.moe/41ial0.mp3"
   },
   {
     name: "Alterna Citizen -- Init",

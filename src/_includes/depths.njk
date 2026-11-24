@@ -17,15 +17,19 @@
     <link href="{{ style }}{{ nocache }}" rel="stylesheet" type="text/css" media="all">
     <link href="/tooltips/tippy-stylesheet.css{{ nocache }}" rel="stylesheet" type="text/css" media="all">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/js/depthsfx.js" defer></script>
+    <script src="/js/toggle.js" defer></script>
+    <script src="https://unpkg.com/@popperjs/core@2" defer></script>
+    <script src="https://unpkg.com/tippy.js@6" defer></script>
+    <script src="/tooltips/tippy-deco.js" defer></script>
   </head>
   <body>
-    <audio id="navhoversfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/whrkau.wav" type="audio/mpeg" /></audio>
-    <audio id="navclicksfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/eaja0e.wav" type="audio/mpeg" /></audio>
-    <audio id="tophoversfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/myqxje.wav" type="audio/mpeg" /></audio>
-    <audio id="hoversfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/56nbgl.wav" type="audio/mpeg" /></audio>
-    <audio id="clicksfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/0j6dok.wav" type="audio/mpeg" /></audio>
-    <div class="background" id="background1"></div>
-    <div class="background" id="background2"></div>
+    <audio id="navhoversfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/whrkau.wav" type="audio/mpeg"/></audio>
+    <audio id="navclicksfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/eaja0e.wav" type="audio/mpeg"/></audio>
+    <audio id="tophoversfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/myqxje.wav" type="audio/mpeg"/></audio>
+    <audio id="hoversfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/56nbgl.wav" type="audio/mpeg"/></audio>
+    <audio id="clicksfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/0j6dok.wav" type="audio/mpeg"/></audio>
+    <div class="background"></div>
     <div class="buttonspane">
       <div class="buttonstitle"><br>B<br>u<br>t<br>t<br>o<br>n<br>s</div>
       <div class="buttonsarea">
@@ -37,13 +41,8 @@
     <div class="center">
       {{ content | safe }}
     </div>
-  <footer>
-    Made with blended ink | <a href="https://neocities.org/site/cleggs">Profile</a>
-  </footer>
-  <script src="/js/depthsfx.js{{ nocache }}"></script>
-  <script src="/js/toggle.js{{ nocache }}"></script>
-  <script src="https://unpkg.com/@popperjs/core@2"></script>
-  <script src="https://unpkg.com/tippy.js@6"></script>
-  <script src="/tooltips/tippy-deco.js"></script>
+    <footer>
+      Made with blended ink | <a href="https://neocities.org/site/cleggs">Profile</a>
+    </footer>
   </body>
 </html>

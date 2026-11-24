@@ -16,23 +16,90 @@
   opacity: 0.6;
 }
 
+.foryougrid {
+  display: grid;
+  grid-template-areas:
+  "buttons x" 
+  "x x";
+  grid-template-columns: 50fr 50fr;
+  grid-template-rows: 50fr 50fr;
+  grid-gap: 0.5vh;
+  height: 68vh;
+  font-size: 0.9em;
+}
+
+.cqbox { /*used for each pane,, so this shouldnt be an issue*/
+  padding: 1vh;
+  overflow: auto;
+}
+
+.cqbox h3 {
+  margin-top: 0;
+}
+
+.webbuttons {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  flex-flow: row wrap;
+  gap: 6px;
+  margin-top: 0.6vh;
+}
+
+.webbuttons:first-of-type {
+  margin-top: 0;
+}
+
+.webbuttons a { /*keeps the buttons nice and pixelated */
+  width: auto;
+  height: auto;
+  display: flex;
+  margin: 0;
+}
+
+.webbuttons img {
+  width: auto;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.webbuttons img:hover {
+  filter: drop-shadow(0 0 0.5vh var(--highlightshadow));
+}
+
+#octpixelcontainer {
+  font-size: 0.75em;
+  color: var(--luminetextcol);
+  margin-top: 0.3vh;
+}
+
+#octpixelcontainer a {
+  display: inline-block;
+}
+
+#octpixelcontainer img {
+  height: 0.9em;
+  width: auto;
+}
+
 .adoptsarea {
   display: flex;
   gap: 0.5vh;
 }
+
 .adoptsarea a {
-  box-shadow: 0px 0px 0.5vh var(--highlightshadow), inset 0 0 0.2vh var(--highlightshadow);
+  box-shadow: 0 0 0.5vh var(--highlightshadow), inset 0 0 0.2vh var(--highlightshadow);
   background-color: var(--backgroundgreen);
   border: 0.1vh solid var(--highlight);
   display: inline-block;
 }
 
 .adoptsarea a:hover {
-  box-shadow: 0px 0px 1vh var(--highlightshadow), inset 0 0 0.5vh var(--highlightshadow);
+  box-shadow: 0 0 1vh var(--highlightshadow), inset 0 0 0.5vh var(--highlightshadow);
 }
 
 .adoptsarea a img {
   display: block;
   image-rendering: pixelated;
-  filter: drop-shadow( 0 0 0.1vh black);
+  filter: drop-shadow(0 0 0.1vh black);
 }

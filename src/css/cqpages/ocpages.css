@@ -39,13 +39,16 @@
 }
 
 .aboutflexarea p { /*better spacing!*/
-  margin-top: 1em;
-  margin-bottom: 1em;
+  margin-bottom: 0.8em;
 }
 
 .aboutflexarea h1 {
   margin-top: 0.4em;
   margin-bottom: 0;
+}
+
+.aboutflexarea h3 {
+  margin-top: 0.35em;
 }
 
 .mainaboutsection {
@@ -95,13 +98,12 @@
   font-family: blitzmain;
 }
 
-.biovr {
-  min-width: 0.2vh;
-  width: 0.2vh;
+.biovr { /*converts to a hr for mobile scaling, this the stuff of genuine beauty bro*/
+  min-width: 0.1vh;
+  width: 0.1vh;
   color: var(--highlight);
-  background-color: var(--highlight);
-  border-width: 0;
-  box-shadow: 0px 0px 1vh var(--highlightshadow);
+  border: 0.1vh solid var(--highlight);
+  box-shadow: 0 0 1vh var(--highlightshadow);
   margin-left: 0.85vh;
   margin-right: 0.85vh;
 }
@@ -117,10 +119,6 @@
 .guidelinesetc {
   display: flex;
   height: 35vh;
-  border-radius: 1vh;
-  border: 0.1vh solid var(--highlight);
-  box-shadow: 0px 0px 1vh var(--highlightshadow);
-  background-color: var(--background);
   overflow: hidden;
   font-size: calc(1em - 2px);
   text-align: center;
@@ -141,10 +139,6 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  border-radius: 1vh;
-  border: 0.1vh solid var(--highlight);
-  box-shadow: 0px 0px 1vh var(--highlightshadow);
-  background-color: var(--background);
   margin-bottom: 1vh;
   padding-top: 0.5vh;
   padding-bottom: 0.5vh;
@@ -184,7 +178,7 @@
   width: 33%;
   border-radius: 0.5vh;
   border: 0.1vh solid var(--highlight);
-  box-shadow: 0px 0px 0.7vh var(--highlightshadow);
+  box-shadow: 0 0 0.7vh var(--highlightshadow), inset 0 0 0.2vh var(--highlightshadow);
   background-color: var(--backgroundgreen);
   text-align: center;
   font-family: blitzbold, helvetica;
@@ -192,7 +186,8 @@
 }
 
 .refbutton:hover {
-  box-shadow: 0px 0px 1.2vh var(--highlightshadowhover);
+  box-shadow: 0 0 1.2vh var(--highlightshadowhover), inset 0 0 0.4vh var(--highlightshadowhover);
+  background-color: var(--backgroundgreenhover);
 }
 
 .extraocnotes {
@@ -200,7 +195,27 @@
   font-size: 0.75em;
 }
 
-@media (max-width: 1250px) { /*mobile*/
+.spoiler {
+  display: inline-block;
+  position: relative; /*to contain the before element*/
+}
+
+.spoiler::before {
+  content: "";
+  position: absolute;
+  width: 100.2%; /*for text shadow*/
+  height: 110%;
+  backdrop-filter: blur(0.3em); /*censoring part, blurs the bit of text*/
+  overflow: hidden;
+  pointer-events: none;
+  transition: 0.2s; /*for opacity*/
+}
+
+.spoiler:hover:before {
+  opacity: 0; /*unblurs it on hover*/
+}
+
+@media (aspect-ratio < 4 / 5) { /*mobile*/
   
   .aboutflexarea {
     flex-direction: column;
@@ -222,11 +237,11 @@
     width: 35%;
   }
 
-  .biovr {
+  .biovr { /*flips to resemble an <hr>*/
     margin-top: 0.85vw;
     margin-bottom: 0.85vw;
-    min-height: 0.2vw;
-    height: 0.2vw;
+    min-height: 0.1vh;
+    height: 0.1vh;
     margin-left: 0;
     margin-right: 0;
     min-width: 100%;

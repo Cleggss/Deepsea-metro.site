@@ -3,13 +3,17 @@
   --highlight: rgba(121, 197, 178, 1); /*minty highlights, borders etc*/
   --highlightshadow: rgba(96, 157, 142, 0.92); /*border shadows*/
   --highlightshadowhover: rgba(96, 157, 142, 1); /*border shadows on hover*/
+  --highlightdim: rgba(121, 197, 178, 0.65); /*dimmed version of highlight*/
 
   --bluealthighlight: #aaced6; /*game buttons' highlight*/
   --pinkaltshadow: rgba(180, 121, 197, 0.92); /*alternative highlight shadow, for game buttons*/
   --pinkaltshadowhover: rgba(180, 121, 197, 1); /*alternative highlight shadow on hover*/
   
-  --background: rgba(8, 8, 8, 0.45); /*darkening bg*/
-  --backgroundgreen: rgba(5, 77, 52, 0.45); /*greenish tint*/
+  --background: rgba(8, 8, 8, 0.45); /*dark bg*/
+  --backgroundgreen: rgba(5, 77, 52, 0.45); /*green bg*/
+
+  --backgroundhover: rgba(5, 5, 5, 0.5); /*dark opaque-r*/
+  --backgroundgreenhover: rgba(3, 53, 36, 0.5); /*green opaque-r*/
   
   --selectioncol: rgba(196, 200, 218, 1); /*text in selection*/
   --selectionbg: rgba(22, 111, 126, 1); /*selection background*/
@@ -30,10 +34,11 @@
   --darkentexthover: rgba(133, 168, 166, 1); /*darkened text (time text hovering)*/
   --darkentextactive: rgba(64, 105, 103, 1); /*darkened text (time text click)*/
   
-  --coritextcol: rgba(117, 217, 159, 1); /*cori dialogue colour*/
-  --luminetextcol: rgba(255, 105, 110, 1); /*lumine dialogue colour*/
-  --presanicoritextcol: rgba(158, 86, 0, 1); /*presanicori dialogue colour*/
-  --makotextcol: rgba(105, 158, 225, 1); /*mako dialogue colour*/
+  --coritextcol: rgb(117, 217, 159); /*cori dialogue colour*/
+  --luminetextcol: rgb(255, 105, 110); /*lumine dialogue colour*/
+  --presanicoritextcol: rgb(158, 86, 0); /*presanicori dialogue colour*/
+  --kombutextcol: rgb(212, 23, 124); /*kombu dialogue colour*/
+  --makotextcol: rgb(105, 158, 225); /*mako dialogue colour*/
 
   --stationcolA: #ffda4b; /*station A colour, picked from game*/
   --stationcolB: #49d4e1; /*station B colour, picked from game*/
@@ -46,45 +51,49 @@
 
   --stationcolP: #a4ea73; /*station 'P' colour, for pokemon box*/
   --stationcolDepth: #518481; /*station 'Depth' colour, for the rest, have a seperate for lore?*/
-  --stationcolBlank: #242424; /*station colour for outside stuff*/
-  
   --stationcolCorikamabo: #256555; /*inbetween for presani and cori, used in lore*/
   --stationcolMeeting: #846e8b; /*used in lore, lum & cori*/
+  --stationcolBlank: #242424; /*station colour for outside stuff*/
 }
 
 /*font imports*/
 @font-face {
-  font-family: nindot; /* set name */
+  font-family: nindot; /* set name - general use */
   src: url('/fonts/nintendoP_DotGothic12-M.otf'); /* url of the font */
 }
 
 @font-face {
-  font-family: blitzbold; /* set name */
+  font-family: blitzbold; /* set name - general use */
   src: url('/fonts/BlitzBold.otf'); /* url of the font */
 }
 
 @font-face {
-  font-family: blitzMain; /* set name */
+  font-family: blitzMain; /* set name - general use */
   src: url('/fonts/BlitzMain.otf'); /* url of the font */
 }
 
 @font-face {
-  font-family: deepsea; /* set name */
+  font-family: deepsea; /* set name - used for text */
   src: url('/fonts/Deepsea_Stencil.otf'); /* url of the font */
 }
 
 @font-face {
-  font-family: splhalfmoon; /* set name */
-  src: url('/fonts/SplatoonHalfmoonFix.ttf'); /* url of the font */
+  font-family: octarian; /* set name - used for text */
+  src: url('/fonts/Squareoctarian.ttf'); /* url of the font */
 }
 
 @font-face {
-  font-family: rodinpro; /* set name */
-  src: url('/fonts/Rodin_Pro_B.ttf'); /* url of the font */
+  font-family: inklish; /* set name - used for text */
+  src: url('/fonts/Bubbleinklish.ttf'); /* url of the font */
 }
 
 @font-face {
-  font-family: spacecowboy; /* set name */
+  font-family: rodinpro; /* set name - used in Box section */
+  src: url('/fonts/Rodin_Pro.otf'); /* url of the font -- cleggs for the love of god check if you have a .ttf or .otf in future ill actually kill you*/
+}
+
+@font-face {
+  font-family: spacecowboy; /* set name - used in blogs */
   src: url('/fonts/Cheltenham_Condensed_Bold_Italic.ttf'); /* url of the font */
 }
 
@@ -105,28 +114,16 @@ footer {
   opacity: 0.5;
 }
 
-footer a:link { /*for the link*/
-  text-decoration: none;
+footer a:link, footer a:visited { /*for the link*/
+  text-decoration: underline dotted;
   color: var(--darkentext);
 }
 
-footer a:visited {
-  color: var(--darkentext);
-}
-
-footer a:hover {
+footer a:hover, footer a:visited:hover {
   color: var(--darkentexthover);
 }
 
-footer a:active {
-  color: var(--darkentextactive);
-}
-
-footer a:visited:hover {
-  color: var(--darkentexthover);
-}
-
-footer a:visited:active {
+footer a:active, footer a:visited:active {
   color: var(--darkentextactive);
 }
 
@@ -137,82 +134,31 @@ footer a:visited:active {
 
 /*oc text colours*/
 
-.coritext {
+.coritext, .coritext:link, .coritext:visited {
   color: var(--coritextcol);
 }
 
-.coritext:link {
-  color: var(--coritextcol);
-}
-
-.coritext:visited {
-  color: var(--coritextcol);
-}
-
-.coritext:link:hover {
-  color: var(--navlinkactive);
-}
-
-.coritext:visited:hover {
-  color: var(--navlinkactive);
-}
-
-.luminetext {
+.luminetext, .luminetext:link, .luminetext:visited {
   color: var(--luminetextcol);
 }
 
-.luminetext:link {
-  color: var(--luminetextcol);
-}
-
-.luminetext:visited {
-  color: var(--luminetextcol);
-}
-
-.luminetext:link:hover {
-  color: var(--navlinkactive);
-}
-
-.luminetext:visited:hover {
-  color: var(--navlinkactive);
-}
-
-.presanicoritext {
+.presanicoritext, .presanicoritext:link, .presanicoritext:visited {
   color: var(--presanicoritextcol);
 }
 
-.presanicoritext:link {
-  color: var(--presanicoritextcol);
+.kombutext, .kombutext:link, .kombutext:visited {
+  color: var(--kombutextcol);
 }
 
-.presanicoritext:visited {
-  color: var(--presanicoritextcol);
-}
-
-.presanicoritext:link:hover {
-  color: var(--navlinkactive);
-}
-
-.presanicoritext:visited:hover {
-  color: var(--navlinkactive);
-}
-
-.makotext {
+.makotext, .makotext:link, .makotext:visited {
   color: var(--makotextcol);
 }
 
-.makotext:link {
-  color: var(--makotextcol);
-}
-
-.makotext:visited {
-  color: var(--makotextcol);
-}
-
-.makotext:link:hover {
+/*all of them bundled together, hovers*/
+.coritext:link:hover, .coritext:visited:hover, .luminetext:link:hover, .luminetext:visited:hover, .presanicoritext:link:hover, .presanicoritext:visited:hover, .kombutext:link:hover, .kombutext:visited:hover, .makotext:link:hover, .makotext:visited:hover {
   color: var(--navlinkactive);
 }
 
-.makotext:visited:hover {
-  color: var(--navlinkactive);
+@view-transition { /*smoother navigation, potentially? see how this turns out*/
+  navigation: auto;
 }

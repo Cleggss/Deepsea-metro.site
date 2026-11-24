@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#75D99F">
+    <meta property="og:site_name" content="Deepsea Metro">
+    <meta property="og:title" content="Deepsea Depths • Logs">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="HEYYY!! Don't link here!!">
+    <meta property="og:image" content="/images/cqstyle/ocs/coriembed.png">
+    <title>Deepsea Depths • Logs</title>
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <link href="/css/variables.css{{ nocache }}" rel="stylesheet" type="text/css" media="all">
+    <link href="/css/buttonsstyle.css{{ nocache }}" rel="stylesheet" type="text/css" media="all">
+    <link href="/css/depthsstyle.css{{ nocache }}" rel="stylesheet" type="text/css" media="all">
+    <link href="/css/depths/logs.css{{ nocache }}" rel="stylesheet" type="text/css" media="all">
+    <link href="/tooltips/tippy-stylesheet.css{{ nocache }}" rel="stylesheet" type="text/css" media="all">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+      function openMsg(evt, msgNum) {
+      const messages = document.querySelectorAll(".msgcontent");
+      const tablinks = document.querySelectorAll(".navigation button");
+
+      messages.forEach(msgcontent => {
+        msgcontent.style.display = "none";
+      });
+
+      tablinks.forEach(tablink => {
+        tablink.classList.remove("buttonactive");
+      });
+
+      document.getElementById(msgNum).style.display = "block";
+      evt.currentTarget.classList.add("buttonactive");
+    }
+    </script>
+  </head>
+  <body>
+    <audio id="navhoversfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/whrkau.wav" type="audio/mpeg"/></audio>
+    <audio id="navclicksfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/eaja0e.wav" type="audio/mpeg"/></audio>
+    <audio id="tophoversfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/myqxje.wav" type="audio/mpeg"/></audio>
+    <audio id="hoversfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/56nbgl.wav" type="audio/mpeg"/></audio>
+    <audio id="clicksfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/0j6dok.wav" type="audio/mpeg"/></audio>
+    <div class="background"></div>
+    <div class="buttonspane">
+      <div class="buttonstitle"><br>B<br>u<br>t<br>t<br>o<br>n<br>s</div>
+      <div class="buttonsarea">
+        <a href="/musicplayer/" class="flex4button tippy" data-tippy-content="Music player" onclick="window.open(this.href,'popup','width=600,height=250,menubar=no,location=no,scrollbars=no,resizable=yes,toolbar=no'); return false;"><img src='/images/cqstyle/musicicon.png' alt="Music button"></a>
+        <button id="sfxtogglebutton" class="flex4button tippy" data-tippy-content="Toggle SFX"><img id="sfxtogglebuttonimg" src='/images/cqstyle/sfxplaybutton.png' alt="SFX button"></button>
+        <button id="scanlinetogglebutton" class="flex4button tippy" data-tippy-content="Toggle scanlines (CQ)"><img src='/images/cqstyle/tagbutton.png' alt="Scanline toggle button"></button>
+      </div>
+    </div>
+    <div class="center">
+      <div class="mainarea">
+        <div class="navigation">
+          <a href="/lore/">Back?</a>
+          <hr>
+          <section>
+            chatlogs
+            <button onclick="openMsg(event,'log1')">intro</button>
+          </section>
+          <hr>
+          <section>
+            interactions
+            <button onclick="openMsg(event,'int1')">weeks</button>
+          </section>
+          <hr>
+          <section>
+            messages
+            <button onclick="openMsg(event,'msg1')">aspen</button>
+          </section>
+        </div>
+        <div class="messages">
+          <div class="msgcontent"> <!--placeholder msg-->
+            Nothing selected yet...
+          </div>
+
+          <div id="log1" class="chatlog msgcontent" style="display:none">
+            <h3>¦ Channel created ¦</h3>
+            <h3>- <span class="luminetext">Lumine</span> joined -</h3>
+            <div><span class="luminetext">Lumine</span>> havent done this in awhile hollon</div>
+            <div><span class="luminetext">Lumine</span>> ok</div>
+            <h3>- <span class="coritext">guest-8526</span> joined -</h3>
+            <div><span class="luminetext">Lumine</span>> hi cori!!!</div>
+            <div><span class="luminetext">Lumine</span>> hii</div>
+            <div><span class="coritext">guest-8526</span>> hi</div>
+            <div><span class="luminetext">Lumine</span>> ok so this is like</div>
+            <div><span class="luminetext">Lumine</span>> u can talk to people using this</div>
+            <div><span class="luminetext">Lumine</span>> BUT</div>
+            <div><span class="luminetext">Lumine</span>> no-one knows who u are when u talk to them, i think itd be great for u!!</div>
+            <div><span class="coritext">guest-8526</span>> are you sure</div>
+            <div><span class="luminetext">Lumine</span>> positive!!! i used to use this all the time lol</div>
+            <div><span class="luminetext">Lumine</span>> i just use my name now though so people will know hwo i am</div>
+            <div><span class="luminetext">Lumine</span>> or well it wasnt always anyway but</div>
+            <div><span class="luminetext">Lumine</span>> hey ive already told u this beforeee no fair</div>
+            <div><span class="coritext">guest-8526</span>> hehe</div>
+            <div><span class="luminetext">Lumine</span>> wait u can also do little faces here idk if i taught u this</div>
+            <div><span class="luminetext">Lumine</span>> type a colon then a bracket</div>
+            <div><span class="coritext">guest-8526</span>> like this :[</div>
+            <div><span class="luminetext">Lumine</span>> the curly ones work better,,, try make a smileyface</div>
+            <div><span class="coritext">guest-8526</span>> :)</div>
+            <div><span class="luminetext">Lumine</span>> YESSS just like that</div>
+            <div><span class="coritext">guest-8526</span>> this is fun</div>
+            <div><span class="luminetext">Lumine</span>> i know right!!</div>
+            <div><span class="luminetext">Lumine</span>> u should rlly use this though, i think itd be good to talk to peoplee</div>
+            <div><span class="luminetext">Lumine</span>> pleasepleasepleasepleaseplease</div>
+            <div><span class="coritext">guest-8526</span>> um</div>
+            <div><span class="luminetext">Lumine</span>> pleasepleasepleasepleaseplease</div>
+            <div><span class="luminetext">Lumine</span>> pleasepleasepleasepleaseplease</div>
+            <div><span class="coritext">guest-8526</span>> ook ill do it</div>
+            <div><span class="luminetext">Lumine</span>> YAY</div>
+            <div><span class="luminetext">Lumine</span>> if ur bored u should just try joining a random chatroom from the menu before this one</div>
+            <div><span class="luminetext">Lumine</span>> ooo wait i should get kou on this too</div>
+            <div><span class="luminetext">Lumine</span>> ok cya im like rigjt outside ammo knights ill go bother him instead now</div>
+            <div><span class="luminetext">Lumine</span>> i need to get my dualies repaired again anyway</div>
+            <div><span class="coritext">guest-8526</span>> did you break them</div>
+            <div><span class="luminetext">Lumine</span>> yeah but it was because i was against an eliter</div>
+            <div><span class="luminetext">Lumine</span>> so it was fair</div>
+            <div><span class="luminetext">Lumine</span>> o queue just moved ahead i gotta get ready</div>
+            <div><span class="coritext">guest-8526</span>> ok see you soon</div>
+            <div><span class="luminetext">Lumine</span>> cyaaa!!! byebyee</div>
+            <h3>- <span class="luminetext">Lumine</span> left -</h3>
+            <div><span class="coritext">guest-8526</span>> :)</div>
+            <h3>- <span class="coritext">guest-8526</span> left -</h3>
+            <h3>¦ Channel closed ¦</h3>
+          </div>
+
+          <div id="int1" class="msgcontent" style="display:none">
+            <h2>some weeks after meeting</h2>
+            <br>
+            <div class="translatetext octariantext" data-content="Lumine: You don't really talk much when we're out, Cori..."><span class="luminetext">Lumine</span>: You don't really talk much when we're out, Cori...</div>
+            <br>
+            <div class="translatetext octariantext" data-content="Cori: It's an old habit-"><span class="coritext">Cori</span>: It's an old habit-</div>
+            <br>
+            <div class="translatetext octariantext" data-content="Cori: B-Besides! You're a lot better at speaking than me. I'd rather leave it up to you- If that's alright... of course"><span class="coritext">Cori</span>: B-Besides! You're a lot better at speaking than me. I'd rather leave it up to you- <small>If that's alright... <small>of course</small></small></div>
+            <br>
+            [Lumine giggles]<br>
+            <br>
+            <div class="translatetext octariantext" data-content="Lumine: Don't let me speak for you, really, I'd love to hear more of your voice!"><span class="luminetext">Lumine</span>: Don't let me speak for you, really, I'd love to hear more of your voice!</div>
+            <br>
+            <div class="translatetext octariantext" data-content="Cori: Really..?"><span class="coritext">Cori</span>: Really..?</div>
+            <br>
+            <div class="translatetext octariantext" data-content="Lumine: Hehe, absolutely!"><span class="luminetext">Lumine</span>: Hehe, absolutely!</div>
+          </div>
+
+          <div id="msg1" class="msgcontent" style="display:none">
+            <h3>// CONNECTION ESTABLISHED //</h3>
+            <div class="translatetext deepseatext" data-content="I'd want to apologise to you face-to-face, honestly, but... you never came out after the metro opened up. So I assumed the worst for a while...">
+              I'd want to apologise to you face-to-face, honestly, but... you never came out after the metro opened up. So I assumed the worst for a while...
+            </div>
+            <br>
+            <div class="translatetext deepseatext" data-content="But I see now that wasn't right (thankfully), there's data showing you were left in storage until it lost power. I think they were planning to bring you back out? But... Thanks to ███████'s efforts, Kamabo isn't really 'Operational' anymore.">
+              But I see now that wasn't right (thankfully), there's data showing you were left in storage until it lost power. I think they were planning to bring you back out? But... Thanks to <span class="tippy" data-tippy-content="Untranscribeable, a name?">███████'s</span> efforts, Kamabo isn't really "Operational" anymore.
+            </div>
+            <br><br>
+            <div class="translatetext deepseatext" data-content="I'd dread to think what they would've done had the metro remained unknown, It's awful what they ended up doing to you and- I blame myself, in a way.">
+              I'd dread to think what they would've done had the metro remained unknown, It's awful what they ended up doing to you and- I blame myself, in a way.
+            </div>
+            <br>
+            <div class="translatetext deepseatext" data-content="I'm... not sure you could recognise me anymore- I've changed a lot since we were working together, but... I can't seem to get rid of my connection to this place, It's just something I'm stuck with, I suppose.">
+              I'm... not sure you could recognise me anymore- I've changed a lot since we were working together, but... I can't seem to get rid of my connection to this place, It's just something I'm stuck with, I suppose.
+            </div>
+            <br>
+            <div class="translatetext deepseatext" data-content="I don't want to keep talking about myself, It feels a bit selfish... I'm still not great with manners, evidently :<">
+              I don't want to keep talking about myself, It feels a bit selfish... I'm still not great with manners, evidently :<
+            </div>
+            <div class="translatetext deepseatext" data-content="If you somehow do ever find this, I just want you to know I'm happy you've gotten out, I'm hoping you have... there's some pictures that look similar to you here.">
+              If you somehow do ever find this, I just want you to know I'm happy you've gotten out, I'm hoping you have... there's some pictures that look similar to you here.
+            </div>
+            <br>
+            <div class="translatetext deepseatext" data-content="It... worries me a little seeing as kamabo shut down a while ago but you only escaped recently? so I'm not sure how they'd have these..">
+              It... worries me a little seeing as kamabo shut down a while ago but you only escaped recently? so I'm not sure how they'd have these..
+            </div>
+            <br>
+            <i>[IMAGE DATA LOST]</i>
+            <br><br>
+            <small>
+              <div class="translatetext deepseatext" data-content="P.S. Who's that octoling you're with?">
+                P.S. Who's that octoling you're with?
+              </div>
+              <br>
+              <div class="translatetext deepseatext" data-content="see you soon(?); Aspen">
+                see you soon(?); Aspen
+              </div>
+              <br>
+              <br>
+              <br>
+              <div class="translatetext deepseatext" data-content="see you soon(?); Aspen">
+                ...Please do get back in contact, I'm still worried about you, Cori.
+              </div>
+                <br>
+              <div class="translatetext deepseatext" data-content="see you soon(?); Aspen">
+                Once more for good measure, see you soon!!
+              </div>
+            </small>
+            <h3>// DISCONNECTED //</h3>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <footer>
+    Made with blended ink | <a href="https://neocities.org/site/cleggs">Profile</a>
+    </footer>
+    <script src="/js/depthsfx.js"></script>
+    <script src="/js/toggle.js"></script>
+    <script src="https://unpkg.com/@popperjs/core@2"></script>
+    <script src="https://unpkg.com/tippy.js@6"></script>
+    <script src="/tooltips/tippy-deco.js"></script>
+  </body>
+</html>

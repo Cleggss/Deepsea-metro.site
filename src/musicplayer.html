@@ -13,14 +13,16 @@
     <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
     <link href="/css/variables.css{{ nocache }}" rel="stylesheet" type="text/css" media="all">
     <link href="/css/musicplayer.css{{ nocache }}" rel="stylesheet" type="text/css" media="all">
-    <link href="/tooltips/tippy-stylesheet.css{{ nocache }}" rel="stylesheet" type="text/css" media="all">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css" rel="stylesheet">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/js/sayanmusicplayer.js{{ nocache }}" defer></script>
+    <script src="/js/playersfx.js{{ nocache }}" defer></script>
+    <script src="/js/toggle.js{{ nocache }}" defer></script>
   </head>
   <body>
     <audio id="hoversfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/56nbgl.wav" type="audio/mpeg" /></audio>
     <audio id="clicksfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/0j6dok.wav" type="audio/mpeg" /></audio>
-    <noscript><div class="noscriptwarning"><p>HEY! the musicplayer won't work without javascript!<br><small>You'll need to enable it to continue...</small></p></div></noscript>
+    <noscript><div class="noscriptwarning"><p>HEY! the musicplayer won't work without JavaScript!<br><small>You'll need to enable it to continue...<br>Go to the <a href="/sitemap/">sitemap?</a></small></p></div></noscript>
     <div class="maingrid">
       <div class="topbar">CQ-80 STEREO SYSTEM</div>
       <div class="mainarea">
@@ -47,14 +49,11 @@
               <input type="range" min="1" max="100" value="99" class="volume_slider slider" onchange="setVolume()">
               <i class="fa fa-volume-up"></i>
             </div>
-            <div class="mobilewarning">You're on mobile, the musicplayer will likely stop if sfx plays on the main site, you should press the mute button in the top right!</div>
+            <div class="mobilewarning">Your screen is vertical, which means it's likely you're on mobile, the musicplayer will stop if SFX plays on the main site, you should press the toggle SFX button on the main site!</div>
           </div>
         </div>
       </div>
       <div class="footer">You gaze seaward with azure hope.<a href="https://github.com/sayantanm19/js-music-player" target="_blank" rel="noopener noreferrer">src</a></div>
     </div>
-  <script src="/js/sayanmusicplayer.js{{ nocache }}"></script>
-  <script src="/js/playersfx.js{{ nocache }}"></script>
-  <script src="/js/toggle.js{{ nocache }}"></script>
   </body>
 </html>

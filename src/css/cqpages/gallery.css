@@ -17,6 +17,7 @@
 
 .artthumbnail:hover {
   box-shadow: 0 0 1.2vh var(--highlightshadowhover), inset 0 0 0.4vh var(--highlightshadowhover);
+  background-color: var(--backgroundgreenhover);
 }
 
 .artthumbnail img {
@@ -161,7 +162,7 @@
 
 .dfl-download {
   display: block;
-  box-shadow: 0px 0px 1vh var(--highlightshadow), inset 0 0 0.5vh var(--highlightshadow);
+  box-shadow: 0 0 1vh var(--highlightshadow), inset 0 0 0.5vh var(--highlightshadow);
   background-color: var(--backgroundgreen);
   border: 0.1vh solid var(--highlight);
   border-radius: 5px;
@@ -172,29 +173,18 @@
   text-decoration: none;
 }
 
-.dfl-download:link { /*stupid declorations i gotta make cause link is annoying*/
+.dfl-download:link, .dfl-download:visited {
   color: var(--navlink)
 }
 
-.dfl-download:visited {
-  color: var(--navlink)
-}
-
-.dfl-download:active {
+.dfl-download:active, .dfl-download:visited:active {
   color: var(--navlinkactive)
 }
 
-.dfl-download:hover {
-  box-shadow: 0px 0px 1.4vh var(--highlightshadow), inset 0 0 0.7vh var(--highlightshadow);
+.dfl-download:hover, .dfl-download:visited:hover {
+  box-shadow: 0 0 1.4vh var(--highlightshadow), inset 0 0 0.7vh var(--highlightshadow);
   color: var(--navlinkactive);
-}
-
-.dfl-download:visited:hover {
-  color: var(--navlinkactive)
-}
-
-.dfl-download:visited:active {
-  color: var(--navlinkactive)
+  background-color: var(--backgroundgreenhover);
 }
 
 /* Controls */
@@ -213,7 +203,7 @@
   opacity: 0.7;
   transition: opacity 0.2s;
   z-index: 10001;
-  filter: drop-shadow(0px 0px 1px rgba(0, 0, 0, 1));
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 1));
   font-family: blitzbold, helvetica;
   line-height: 1;
 }

@@ -16,21 +16,57 @@
     <link href="/css/cqstyle.css{{ nocache }}" rel="stylesheet" type="text/css" media="all">
     <link href="{{ style }}{{ nocache }}" rel="stylesheet" type="text/css" media="all">
     <link href="/tooltips/tippy-stylesheet.css{{ nocache }}" rel="stylesheet" type="text/css" media="all">
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script>{{ randomscript | safe }}</script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/js/sfx.js" defer></script>
+    <script src="/js/toggle.js" defer></script>
+    <script src="https://unpkg.com/@popperjs/core@2" defer></script>
+    <script src="https://unpkg.com/tippy.js@6" defer></script>
+    <script src="/tooltips/tippy-deco.js" defer></script>
     <style>
       .navcontent section:nth-of-type({{ sectionnum }}) .linkbutton:nth-of-type({{ linknum }}) { /*selects current page's linkbutton and colours it*/
         color: #EBDFD6; /*only works due to eleventy, yayy!*/
       }
     </style>
+    <noscript>
+      <style>
+        .headflex4 {
+          position: relative;
+        }
+
+        .headflex4::before {
+          content: "JavaScript disabled!";
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          top: 0;
+          left: 0;
+          background-color: var(--background);
+          backdrop-filter: blur(5px);
+          color: var(--luminetextcol);
+          font-family: blitzmain, helvetica;
+          text-align: center;
+          align-content: center;
+          font-size: 1.6vh;
+          border-radius: 2vw;
+          z-index: 3; /*displays above*/
+        }
+
+        @media (aspect-ratio < 4 / 5) { /*shortened for mobile*/
+          .headflex4::before {
+            content: "No JS!"
+          }
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="crt-filter"></div>
-    <audio id="navhoversfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/whrkau.wav" type="audio/mpeg" /></audio>
-    <audio id="navclicksfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/eaja0e.wav" type="audio/mpeg" /></audio>
-    <audio id="tophoversfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/myqxje.wav" type="audio/mpeg" /></audio>
-    <audio id="hoversfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/56nbgl.wav" type="audio/mpeg" /></audio>
-    <audio id="clicksfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/0j6dok.wav" type="audio/mpeg" /></audio>
+    <audio id="navhoversfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/whrkau.wav" type="audio/mpeg"/></audio>
+    <audio id="navclicksfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/eaja0e.wav" type="audio/mpeg"/></audio>
+    <audio id="tophoversfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/myqxje.wav" type="audio/mpeg"/></audio>
+    <audio id="hoversfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/56nbgl.wav" type="audio/mpeg"/></audio>
+    <audio id="clicksfx" style="display: none" preload="auto"><source src="https://files.catbox.moe/0j6dok.wav" type="audio/mpeg"/></audio>
     <div class="center">
       <div class="content">
         <div class="heading">
@@ -86,9 +122,9 @@
                     <div class="stationimg"><img src='/images/cqstyle/stations/stationCocs.png' alt=""></div>
                     <div class="linktext">ocs</div>
                   </a>
-                  <a href="/ocart/" class="linkbutton">
-                    <div class="stationimg"><img src='/images/cqstyle/stations/stationCocart.png' alt=""></div>
-                    <div class="linktext">oc art</div>
+                  <a href="/gallery/" class="linkbutton">
+                    <div class="stationimg"><img src='/images/cqstyle/stations/stationCgallery.png' alt=""></div>
+                    <div class="linktext">gallery</div>
                   </a>
                   <a href="/lore/" class="linkbutton">
                     <div class="stationimg"><img src='/images/cqstyle/stations/stationClore.png' alt=""></div>
@@ -140,13 +176,8 @@
         </div>
       </div>
     </div>
-  <footer>
-    Made with blended ink | <a href="https://neocities.org/site/cleggs">Profile</a>
-  </footer>
-  <script src="/js/sfx.js{{ nocache }}"></script>
-  <script src="/js/toggle.js{{ nocache }}"></script>
-  <script src="https://unpkg.com/@popperjs/core@2"></script>
-  <script src="https://unpkg.com/tippy.js@6"></script>
-  <script src="/tooltips/tippy-deco.js"></script>
+    <footer>
+      Made with blended ink | <a href="https://neocities.org/site/cleggs">Profile</a>
+    </footer>
   </body>
 </html>

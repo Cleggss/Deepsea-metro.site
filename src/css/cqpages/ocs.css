@@ -1,17 +1,17 @@
 .ocsgallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(29.5vh, (100% - 2rem) / 3), 1fr)); /*adjusting to use the code on the about page, scales much better and 3 min rows*/
+  grid-template-columns: repeat(auto-fill, minmax(min(24.5vh, (100% - 2rem) / 3), 1fr)); /*adjusting to use the code on the about page, scales much better and 3 min rows*/
   gap: 1vh;
   padding-top: 1vh;
   padding-bottom: 1vh;
 }
 
+.cqbox {
+  box-shadow: 0 0 0.7vh var(--highlightshadow), inset 0 0 0.2vh var(--highlightshadow);
+}
+
 .occontainer {
   box-sizing: border-box;
-  border-radius: 1vh;
-  border: 0.1vh solid var(--highlight);
-  box-shadow: 0px 0px 0.7vh var(--highlightshadow);
-  background-color: var(--background);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -19,7 +19,8 @@
 }
 
 .occontainer:hover { /*on hover, this is just styling*/
-  box-shadow: 0px 0px 1.2vh var(--highlightshadowhover); /*amplified box shadow on hover*/
+  box-shadow: 0 0 1.2vh var(--highlightshadowhover), inset 0 0 0.4vh var(--highlightshadowhover);
+  background-color: var(--backgroundhover);
 }
 
 .occontainer:hover > .ocimg img { /*on hover, this is just styling*/
@@ -32,7 +33,7 @@
   margin-top: 0.15em;
   margin-bottom: 0.25em;
   white-space: nowrap;
-    font-style: italic;
+  font-style: italic;
 }
 
 .occontainer h2 {
@@ -44,41 +45,30 @@
   white-space: nowrap;
 }
 
-.occontainer:hover h2 { /*fallback if colour isnt specified, i suppose*/
-  color: var(--navlinkactive);
-}
-
 #corih2 {
   color: var(--coritextcol);
-}
-
-.occontainer:hover #corih2 {
-  color: var(--navlinkactive);
 }
 
 #lumineh2 {
   color: var(--luminetextcol);
 }
 
-.occontainer:hover #lumineh2 {
-  color: var(--navlinkactive);
-}
-
 #presanicorih2 {
   color: var(--presanicoritextcol);
 }
 
-.occontainer:hover #presanicorih2 {
-  color: var(--navlinkactive);
+#kombuh2 {
+  color: var(--kombutextcol);
 }
 
 #makoh2 {
   color: var(--makotextcol);
 }
 
-.occontainer:hover #makoh2 {
+.occontainer:hover #corih2, .occontainer:hover #lumineh2, .occontainer:hover #presanicorih2, .occontainer:hover #kombuh2, .occontainer:hover #makoh2 {
   color: var(--navlinkactive);
 }
+
 
 .ocimg {
   position: relative;
@@ -89,7 +79,7 @@
   object-fit: contain;
   width: 100%;
   border-bottom: 0.1vh solid var(--highlight);
-  box-shadow: 0px 0px 0.5vh var(--highlightshadow);
+  box-shadow: 0 0 0.5vh var(--highlightshadow);
   opacity: 0.95;
 }
 
@@ -118,21 +108,17 @@
   min-height: 2vh;
   width: 100%;
   font-size: 2vh;
-  box-shadow: 0px 0px 0.5vh var(--highlightshadow);
+  box-shadow: 0 0 0.5vh var(--highlightshadow);
   border-top: 0.1vh solid var(--highlight);
 }
 
-@media (max-width: 1250px) { /*mobile*/
+@media (aspect-ratio < 4 / 5) { /*mobile*/
 
   .ocsgallery {
-    grid-template-columns: repeat(auto-fill, minmax(min(29.5vh, (100% - 2rem) / 2), 1fr)); /*adjusted to 2 rows minimum on mobile*/
+    grid-template-columns: repeat(auto-fill, minmax(min(24.5vh, (100% - 2rem) / 2), 1fr)); /*adjusted to 2 rows minimum on mobile*/
     gap: 1vw;
     padding-top: 1vw;
     padding-bottom: 1vw;
-  }
-    
-  .occontainer {
-    border-radius: 2vw
   }
   
   .occontainer h2 {

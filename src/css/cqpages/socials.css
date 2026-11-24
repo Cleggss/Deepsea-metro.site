@@ -19,7 +19,7 @@
   height: 20vh; /*spacing!*/
   width: 100%;
   border: 0.75vh ridge #747474;
-  box-shadow: 0px 0px 2vh rgba(11, 11, 11, 0.25);
+  box-shadow: 0 0 2vh rgba(11, 11, 11, 0.25);
   background-image: url("/images/cqstyle/MRNpattern.png");
   background-size: 15%;
   background-blend-mode: darken;
@@ -38,7 +38,7 @@
   background-color: rgba(50, 100, 100, 0.5);
   font-family: nindot;
   font-size: 3vh;
-  line-height: 100%;
+  line-height: 1;
   height: 100%;
   width: 100%;
 }
@@ -79,14 +79,14 @@
 }
 
 .socialsusername { /*keeping it here so i dont forget it exists, font size change on lowres*/
-  line-height: 100%;
+  line-height: 1;
 }
 
-.socialssidebar a {
+.socialssidebar a, .socialssidebar a:link, .socialssidebar a:visited { /*copy element, then links*/
   color: var(--navlink);
 }
 
-.socialssidebar a:hover {
+.socialssidebar a:hover, .socialssidebar a:link:hover, .socialssidebar a:visited:hover { /*copy element, then links*/
   color: var(--navlinkactive);
 }
 
@@ -106,6 +106,7 @@
 
 .socialsbutton:hover {
   box-shadow: 0 0 2vh var(--pinkaltshadow);
+  background-color: rgba(9, 9, 9, 0.3);
 }
 
 #discbutton:hover { /*fits in with the rest*/
@@ -126,7 +127,7 @@
   padding: 0.5vh;
 }
 
-@media (max-width: 1250px) {
+@media (aspect-ratio < 4 / 5) {
   
   .socialscontainer { /*keeps everything spaced nicely, sidebar is readable and clickable*/
     grid-template-columns: 35fr 65fr;

@@ -4,12 +4,13 @@
 
 body {
   background-color: #020907; /*fallback*/
-  background-image: url('/images/cqstyle/sanibgblur.png'); /*image to be used with scrolling background*/
+  background-image: url('/images/cqstyle/sanibg.png'); /*image to be used with scrolling background*/
   animation: scrollingBg 160s infinite linear; /*scroll speed, how fast itll translate back to where it started in seconds*/
   overflow: hidden; /*scrollbar dissapears*/
   font-family: nindot, helvetica; 
   text-shadow: 0.14vh 0.14vh rgba(0, 113, 151, 0.5), 0 0 0.2vh currentColor, -0.14vh -0.14vh rgba(255, 0, 255, 0.2); /*slight text shadow merged with blue, slight blur, fake abberation, vh to be universal across sizes*/
-  margin: 0; /*this took me so long to notice dude*/
+  margin: 0;
+  color: rgba(200, 218, 196, 1); /*fallback for... my 3ds LMAO*/ 
   color: var(--textcol); /*main text colour*/ 
 }
 
@@ -62,8 +63,6 @@ ul { /*unordered list*/
 
 hr {
   color: var(--highlight);
-  background-color: var(--highlight);
-  border-width: 0.1vh;
   box-shadow: 0 0 1vh var(--highlightshadow);
   margin-top: 1.2vh;
   margin-bottom: 1.2vh;
@@ -84,46 +83,45 @@ textarea { /*used enough and should have same styling in the different areas!*/
   max-width: 100%;
 }
 
-a { /*link styling is so convolluted...*/
+a { /*link styling is so convolluted... you DON'T specify the :visited to be a :link*/
   font-family: nindot, helvetica;
 }
-
-a:link { /*styles links*/
+/*specifying without classes or ids below*/
+.inner a:not([class], [id]):link, .inner a:not([class], [id]):visited { /*styles links + visited links*/
   color: var(--linkcol);
 }
 
-a:visited { /*styles visited links*/
-  color: var(--linkcol);
-}
-
-a:link:hover { /*styles links on hover*/
+.inner a:not([class], [id]):link:hover, .inner a:not([class], [id]):visited:hover { /*styles links + visited links on hover*/
   color: var(--linkcolhover);
 }
 
-a:link:active { /*styles links on click*/
+.inner a:not([class], [id]):link:active, .inner a:not([class], [id]):visited:active { /*styles links + visited links on click*/
   color: var(--linkcolactive);
 }
 
-a:visited:hover { /*styles visited links on hover*/
-  color: var(--linkcolhover);
+#crt-filter::after { /*vingette*/
+  content: "";
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.05) 100% );
+  position: fixed;
+  inset: 0;
+  pointer-events: none; /*mouse does nothing*/
+  z-index: 101;
+  width: 100%;
+  height: 100%;
 }
 
-a:visited:active { /*styles visited links on click*/
-  color: var(--linkcolactive);
-}
-
-#crt-filter::before { /*crt filter*/
+#crt-filter::before { /*the scanlines*/
   content: "";
   position: fixed;
   inset: 0; /*taken in part from deloughry, but added a scrolling effect*/
-  background: repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(0, 0, 0, 0.2) 1px, rgba(0, 0, 0, 0.25) 2px );
+  background: repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(0, 0, 0, 0.3) 1px, transparent 3px );
   animation: scanlinescroll 0.65s infinite linear;
   pointer-events: none; /*mouse does nothing*/
-  z-index: 100;
+  z-index: 102;
   opacity: 0.85;
 }
 
-.hidden { /*gets put onto elements to hide with javascript*/
+.hidden { /*gets put onto elements to hide with javascript, this feels unoptimal..*/
   visibility: hidden;
 }
 
@@ -132,11 +130,11 @@ a:visited:active { /*styles visited links on click*/
     background-position: 0 0;
   }
   to {
-    background-position: 0 -2px;
+    background-position: 0 -3px;
   } /*linear gradient scroll amount -  going backwards*/
 }
 
-.center { /*centers everything on the page*/
+.center { /*centers everything on the page, keeping because of svh support*/
   display: flex;
   justify-content: center;
   align-items: center;
@@ -152,13 +150,13 @@ a:visited:active { /*styles visited links on click*/
   "sidebar content";
   grid-template-columns: 20% 80%; /*how much space columns/rows take up, sidebar is 20% of the content element in this case*/
   grid-template-rows: 10% 90%;
-  width: 77vw;
-  height: 88vh; /*vh and not % to not conflict with svh*/
-  background-color: rgba(66, 76, 72, 0.3); /*good to start with, darker colour for the base bg*/
+  width: 78vw;
+  height: 89vh; /*vh and not % to not conflict with svh*/
+  background-color: rgba(15, 30, 31, 0.3); /*good to start with, darker colour for the base bg*/
   border-radius: 5vh 7vh 5vh 5vh; /*top right corner is bigger, for the bevel*/
   corner-top-right-shape: bevel; /*only available on chromium atm.. it's still good though*/
-  border: 0.1vh solid var(--highlight);
-  box-shadow: 0 0 2vh var(--highlightshadow); /*the 'glow*/
+  border: 0.1vh solid var(--highlightdim);
+  box-shadow: 0 0 2vh var(--highlightshadow), inset 0 0 2vh var(--highlight); /*the 'glow' and inner*/
   background-image: conic-gradient(from 89deg at 50% 104%, rgba(121, 197, 194, 0.5) 0%, rgba(171, 171, 147, 0.5) 50%, rgba(121, 197, 194, 0.5) 60%, rgba(121, 197, 194, 0.5) 70%, rgba(134, 170, 190, 0.5) 80%, rgba(134, 170, 190, 0.5) 93%, rgba(227, 193, 224, 0.5) 98%); /*gradient in css!*/
   background-size: 100% 100%;
   overflow: hidden; /* stops things poking out on curved corners*/
@@ -178,7 +176,7 @@ a:visited:active { /*styles visited links on click*/
   position: relative;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg,rgba(11, 11, 11, 0.1) 65%, rgba(0, 0, 0, 0.4) 100%), linear-gradient(180deg,rgba(23, 69, 53, 0.85) 0%, rgba(17, 56, 67, 0.85) 100%); /*shadow at right, green/blue gradient going up*/
+  background: linear-gradient(90deg,rgba(11, 11, 11, 0.1) 65%, rgba(0, 0, 0, 0.4) 100%), linear-gradient(180deg,rgba(20, 62, 47, 0.85) 0%, rgba(15, 50, 60, 0.85) 100%); /*shadow at right, green/blue gradient going up*/
   background-blend-mode: overlay;
   overflow: hidden;
 }
@@ -201,6 +199,7 @@ a:visited:active { /*styles visited links on click*/
 .headflex2 img {
   width: 100%;
   height: auto;
+  user-select: none;
 }
 
 .headflex3 { /*marquee background styling*/
@@ -238,8 +237,6 @@ a:visited:active { /*styles visited links on click*/
   aspect-ratio: 1/1; /*keep the buttons square*/
   max-width: 30%;
   height: 100%;
-  text-align: center;
-  font-family: nindot;
   font-size: 1vw;
   line-height: 0.8;
   background: linear-gradient(58deg,rgba(17, 81, 68, 0.7), rgba(25, 91, 113, 0.7));
@@ -286,7 +283,7 @@ a:visited:active { /*styles visited links on click*/
   padding: 0.75vh;
   overflow: hidden;
   color: var(--highlight);
-  background-color: rgba(15, 21, 21, 0.35); /*darkens slightly more*/
+  background-color: rgba(34, 55, 44, 0.35); /*lightens slightly*/
 }
 
 .sidebar::before { /*sidebar background*/
@@ -306,7 +303,7 @@ a:visited:active { /*styles visited links on click*/
 
 .navbar { /*navbar background styling*/
   border: 0.1vh solid var(--highlight);
-  box-shadow: 0 0 0.5vh var(--highlightshadow);
+  box-shadow: 0 0 0.5vh var(--highlightshadow), inset 0 0 0.2vh var(--highlightshadow);
   background-color: var(--background);
   border-radius: 2vh;
   display: flex;
@@ -338,11 +335,7 @@ a:visited:active { /*styles visited links on click*/
   color: var(--navlink);
 }
 
-.navigation a:hover { /*on hover*/
-  color: var(--navlinkactive);
-}
-
-.navigation a:active { /*on active/most seen on mobile*/
+.navigation a:hover, .navigation a:active { /*on hover/active*/
   color: var(--navlinkactive);
 }
 
@@ -419,6 +412,7 @@ a:visited:active { /*styles visited links on click*/
 
 .linkbutton:hover {
   box-shadow: 0 0 1.2vh var(--highlightshadowhover), inset 0 0 0.4vh var(--highlightshadowhover);
+  background-color: var(--backgroundgreenhover);
 }
 
 .stationimg { /*station icons inside of .linkbutton*/
@@ -451,15 +445,16 @@ a:visited:active { /*styles visited links on click*/
 
 .linktext { /*takes up 100% minus the image space*/
   width: calc(100% - 2.5vh);
-  z-index: 2; /*puts it over the blur effects on teh stationimg*/
+  z-index: 2; /*puts it over the blur effects on the stationimg*/
 }
 
 .chatbox { /*is a chatbox! just the background though, handled through an iframe*/
   display: flex;
   flex-direction: column;
   justify-content: center;
-  border-bottom: none; /*stops border doubling*/
   border: 0.1vh solid var(--highlight);
+  border-bottom: none; /*stops border doubling*/
+  border-top: none; /*this looks alright*/
   box-shadow: 0 0 0.5vh var(--highlightshadow);
   background-color: var(--background);
   border-radius: 2vh 2vh 0 0;
@@ -468,7 +463,7 @@ a:visited:active { /*styles visited links on click*/
   overflow: hidden;
 }
 
-.bgdarken { /*this is gonna be used once for the element behind the navbar title*/
+.bgdarken { /*this is gonna be used like once for the element behind the navbar title*/
   width: 100%;
   height: 100%;
   background-color: var(--background);
@@ -552,11 +547,34 @@ a:visited:active { /*styles visited links on click*/
   width: auto;
 }
 
-@media (max-width: 1250px) { /*mobile, scales it to 100% width*/
-  
+.cqbox { /*default style for box test...*/
+  border-radius: 1vh;
+  border: 0.1vh solid var(--highlight);
+  box-shadow: 0 0 1.5vh var(--highlightshadow), inset 0 0 0.4vh var(--highlightshadow);
+  background-color: var(--background);
+}
+
+@media (aspect-ratio > 21 / 9) { /*widescreen fix*/
+  .content {
+    width: 65vw;
+  }
+}
+
+@media (aspect-ratio < 8 / 5.5) { /*slight tweak, looks better, just before 1:1*/
+  .content {
+    width: 89vw;
+  }
+}
+
+@media (aspect-ratio < 1 / 1) { /*scales it to 100% width*/
+  .content {
+    width: 100vw; /*when you're JUST outside of mobile, but this works really well regardless*/
+  }
+}
+
+@media (aspect-ratio < 4 / 5) { /*mobile*/
   .content {
     grid-template-rows: 6vh auto; /*for the heading to be smaller, content takes more room*/
-    width: 100%; /*literally the most bandaid solution ever but it works suprisingly*/
     border-radius: 3vh 4vh 3vh 3vh; /*top right corner is slightly bigger, but to not cut off content*/
   }
   
@@ -602,10 +620,14 @@ a:visited:active { /*styles visited links on click*/
     background-size: cover, cover, auto 8%; /*changes it to be 8% vertically instead of horizontally, better on taller screens*/
     font-size: calc(1.8vw + 6px);
   }
+
+  .cqbox {
+    border-radius: 2vw
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body { /*ok i threw this for so long cause i tried to target body as a tag and not just the element dont add the dot beforehand bro*/
+  body {
     animation: none; 
   }
       
@@ -613,5 +635,3 @@ a:visited:active { /*styles visited links on click*/
     animation: none;
   }
 }
-
-/*woahhh updating this cause the styling is actually.. really good on mobile now haha go me!! this site scales well on basically everything except if you have a tall screen on basic styling and vice versa, the styling tweaks itself at 1250 of vertical space.*/

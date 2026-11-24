@@ -96,7 +96,7 @@
 .tippy { /*styles the annotated text!*/
   text-decoration-line: underline;
   text-decoration-style: dashed;
-  text-decoration-color: var(--navlinkactive);
+  text-decoration-color: var(--bluealthighlight); /*softer than regular highlight*/
 }
 
 @media (max-width: 1250px) { /*scales the text slightly smaller on mobile*/

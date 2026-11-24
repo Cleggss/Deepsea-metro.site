@@ -1,1 +1,1 @@
-module.exports = () => "?nocache=" + Date.now();
+module.exports = () => "?v=" + "1"; // change the number value only when doing large updates! version = []

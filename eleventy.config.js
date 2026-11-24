@@ -23,6 +23,14 @@ export default function (eleventyConfig) {
     return collectionApi.getFilteredByGlob("./src/status/*.md");
   });
 
+  eleventyConfig.addCollection("chatlogs", function(collectionApi) {
+    return collectionApi.getFilteredByGlob("./src/depths/logs/chatlogs/*.md");
+  });
+
+  eleventyConfig.addCollection("messagelogs", function(collectionApi) {
+    return collectionApi.getFilteredByGlob("./src/depths/logs/messagelogs/*.md");
+  });
+
   return {
     dir: {
       input: "src",

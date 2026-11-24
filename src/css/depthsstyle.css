@@ -4,7 +4,6 @@
 
 footer {
   position: static;
-
 }
 
 body {
@@ -26,11 +25,6 @@ p { /*reduces the dinky spacing on the <p> tag, just very handy*/
   margin-bottom: 0.65em;
 }
 
-::selection { /*when you left click drag,, select things,, youknowww*/
-  color: var(--selectioncol);
-  background-color: var(--selectionbg);
-}
-
 h1 { /*header uses blitzbold font*/
   font-family: blitzbold, helvetica;
   text-align: center;
@@ -40,7 +34,7 @@ h1 { /*header uses blitzbold font*/
 }
 
 h3 {
-  margin-top: 0.75em;
+  margin-top: 1.3em;
   margin-bottom: 0.35em;
   font-style: italic;
   color: var(--navlink);
@@ -66,14 +60,14 @@ i:hover {
 ul { /*unordered list*/
   margin-bottom: 0.35em;
   margin-top: 0.35em;
-  padding-left: 2em; /*was 40px before, didn't scale well*/
+  padding-left: 2em;
 }
 
 hr {
   color: var(--highlight);
   background-color: var(--highlight);
   border-width: 0.1vh;
-  box-shadow: 0px 0px 1vh var(--highlightshadow);
+  box-shadow: 0 0 1vh var(--highlightshadow);
   margin-top: 1.2vh;
   margin-bottom: 1.2vh;
   border-style: solid;
@@ -87,7 +81,7 @@ textarea { /*used enough and should have same styling in the different areas!*/
   margin-left: auto;
   margin-right: auto;
   border: 0.1vh solid var(--highlight);
-  box-shadow: 0px 0px 0.5vh var(--highlightshadow);
+  box-shadow: 0 0 0.5vh var(--highlightshadow);
   background-color: var(--background);
   color: white;
   max-width: 100%;
@@ -113,22 +107,28 @@ a:active { /*styles links on click*/
   color: var(--linkcolactive);
 }
   
-.background::before {
+.background::before, .background::after {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none; /*mouse does nothing*/
+  background-repeat: repeat;
 }
 
-#background1::before {
-  content: "";
+.background::before {
   background-image: url('/images/memstyle/octpattern.png');
   background-size: 372px;
   animation: scrollingleft 48s infinite linear;
-  pointer-events: none; /*mouse does nothing*/
   z-index: -101;
   opacity: 0.75;
-  background-repeat: repeat;
+}
+
+.background::after { /*coloured*/
+  background-image: url('/images/memstyle/octpattern2.png');
+  background-size: 700px;
+  animation: scrollingleft2 106s infinite linear;
+  z-index: -100;
+  opacity: 0.25;
 }
 
 @keyframes scrollingleft { /*background animation (starts shifted slightly)*/
@@ -138,16 +138,6 @@ a:active { /*styles links on click*/
   to {
     background-position: -472px -200px; /*DOESN'T WORK!!! use pixels but also tweak the size of the images themselves, mask-position for the upper and lower bars, i.e the mem cakes page on the splatoonlore.ink site*/
   } /* x-axis, y-axis end locations*/
-}
-
-#background2::before { /*coloured*/
-  content: "";
-  background-image: url('/images/memstyle/octpattern2.png');
-  background-size: 700px;
-  animation: scrollingleft2 106s infinite linear;
-  z-index: -100;
-  opacity: 0.25;
-  background-repeat: repeat;
 }
 
 @keyframes scrollingleft2 { /*background animation (starts shifted slightly)*/
@@ -173,14 +163,14 @@ a:active { /*styles links on click*/
   padding: 1vh;
   border-radius: 1vh;
   border: 0.1vh solid var(--highlight);
-  box-shadow: 0px 0px 2vh var(--highlightshadow); /*the 'glow*/
+  box-shadow: 0 0 2vh var(--highlightshadow), inset 0 0 0.6vh var(--highlightshadow);/*the 'glow*/
   overflow: hidden;
   backdrop-filter: blur(5px);
   margin-bottom: 2.5vh;
 }
 
 
-@media (max-width: 1250px) { /*mobile, quicker scrolling to sell effect better*/
+@media (aspect-ratio < 1 / 1) { /*mobile, quicker scrolling to sell effect better*/
   #background1::before {
     animation: scrollingleft 48s infinite linear;
   }

@@ -16,7 +16,7 @@ document.querySelectorAll(".flex4button, #chatheader a, footer a").forEach((el) 
     });
 });
 
-document.querySelectorAll(".inner a:not(.linkboxbutton):not(.occontainer):not(.socialssidebar a):not(#gallery_buttons a):not(.btnwrapper):not(#loreredirbutton)").forEach((el) => { //each a element (not just links! excludes specified elsewhere)
+document.querySelectorAll(".inner a:not(.linkboxbutton):not(.occontainer):not(.socialssidebar a):not(#gallery_buttons a):not(.btnwrapper):not(.lorebutton)").forEach((el) => { //each a element (not just links! excludes specified elsewhere)
     el.addEventListener("mouseenter", () => { //"mouseenter"
       playSound("hoversfx");
     });
@@ -34,7 +34,7 @@ document.querySelectorAll(".socialssidebar a, #gallery_buttons a, .dfl-button").
     });
 });
 
-document.querySelectorAll("#loreredirbutton").forEach((el) => { //loreredirbutton
+document.querySelectorAll(".lorebutton").forEach((el) => { //lorebutton
     el.addEventListener("mouseenter", () => { //"mouseenter"
       playSound("tophoversfx");
     });

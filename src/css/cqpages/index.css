@@ -27,9 +27,9 @@
 .mainpoem img {
   height: auto;
   width: 100%;
-  margin: auto;
   object-fit: contain;
   max-height: 100%; /*stops it overflowing and messing up the entire layout*/
+  user-select: none;
 }
 
 .mainabout {
@@ -37,10 +37,6 @@
   grid-row: 2;
   grid-column: 1;
   height: 100%;
-  border-radius: 1vh;
-  border: 0.1vh solid var(--highlight);
-  box-shadow: 0 0 1.5vh var(--highlightshadow);
-  background-color: var(--background);
   padding: 1vh;
   overflow-x: hidden;
   overflow-y: auto;
@@ -50,46 +46,12 @@
   font-size: 1.5em; /*first h1 in about is smaller, fits down to 720p*/
 }
 
-.testimonialmarquee {
-  animation: 12s linear infinite scroll;
-}
-
-.testimonialmarquee:hover {
-  animation-play-state: paused;
-}
-
-@keyframes scroll {
-  0% {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-50%);
-  }
-}
-
-.testimoniesbody {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.testimoniesbody hr { /*hr for the hostages section*/
-  width: 95%;
-  border-style: dotted;
-  margin-top: 0.85vh;
-  margin-bottom: 0.85vh;
-}
-
 .maincarousel {
   box-sizing: border-box;
   grid-row: 3;
   grid-column: 1;
   display: flex;
   height: 100%;
-  border-radius: 1vh;
-  border: 0.1vh solid var(--highlight);
-  box-shadow: 0 0 1.5vh var(--highlightshadow);
-  background-color: var(--background);
   overflow: hidden;
 }
 
@@ -114,6 +76,7 @@
 
 .carouselbutton:hover {
   box-shadow: 0 0 1.4vh var(--highlightshadowhover), inset 0 0 0.7vh var(--highlightshadowhover);
+  background-color: var(--backgroundgreenhover);
 }
 
 .info {
@@ -130,12 +93,11 @@
 }
 
 .mainvr { /*converts to a hr for mobile scaling, this the stuff of genuine beauty bro*/
-  min-width: 0.2vh;
-  width: 0.2vh;
+  min-width: 0.1vh;
+  width: 0.1vh;
   height: 100%;
   color: var(--highlight);
-  background-color: var(--highlight);
-  border-width: 0;
+  border: 0.1vh solid var(--highlight);
   box-shadow: 0 0 1vh var(--highlightshadow);
   margin-left: 0.85vh;
   margin-right: 0.85vh;
@@ -156,10 +118,6 @@
   grid-column: 2;
   display: flex;
   flex-direction: column;
-  border-radius: 1vh;
-  border: 0.1vh solid var(--highlight);
-  box-shadow: 0 0 1.5vh var(--highlightshadow);
-  background-color: var(--background);
   align-items: flex-start;
   overflow-x: hidden;
   overflow-y: auto;
@@ -239,7 +197,7 @@
   border-top: 0.1vh solid var(--highlight);
   border-bottom: 0.1vh solid var(--highlight);
   box-shadow: 0 0 0.5vh var(--highlightshadow);
-  font-family: nindot;
+  font-family: nindot, helvetica;
   overflow: hidden;
 }
 
@@ -311,10 +269,6 @@
   justify-content: center;
   width: 100%;
   height: 60%;
-  border-radius: 1vh;
-  border: 0.1vh solid var(--highlight);
-  box-shadow: 0 0 1.5vh var(--highlightshadow);
-  background-color: var(--background);
   overflow: hidden;
 }
 
@@ -322,6 +276,35 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
+}
+
+.testimonialmarquee {
+  animation: 12s linear infinite scroll;
+}
+
+.testimonialmarquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.testimoniesbody {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.testimoniesbody hr { /*hr for the hostages section*/
+  width: 95%;
+  margin-top: 0.85vh;
+  margin-bottom: 0.85vh;
 }
 
 .hostage { /*for 1 person, flex container for it*/
@@ -372,17 +355,13 @@
 .webrings { /*webrings box*/
   width: 100%;
   height: 40%;
-  border-radius: 1vh;
-  border: 0.1vh solid var(--highlight);
-  box-shadow: 0 0 1.5vh var(--highlightshadow);
-  background-color: var(--background);
   overflow-x: hidden;
   overflow-y: auto;
   text-align: center;
   padding: 0.5vh;
 }
 
-@media (max-width: 1250px) { /*mobile styling*/
+@media (aspect-ratio < 4 / 5) { /*mobile styling*/
 
   .mainflex {
     flex-direction: column; /*this is my best idea ever dude holy shit*/
@@ -399,11 +378,11 @@
     padding: 1vw;
   }
   
-  .mainvr {
+  .mainvr { /*flips to resemble an <hr>*/
     margin-top: 0.85vw;
     margin-bottom: 0.85vw;
-    min-height: 0.2vw;
-    height: 0.2vw;
+    min-height: 0.1vh;
+    height: 0.1vh;
     margin-left: 0;
     margin-right: 0;
     min-width: 100%;

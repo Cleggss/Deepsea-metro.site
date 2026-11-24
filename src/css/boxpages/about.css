@@ -36,7 +36,7 @@
 .containerright {
   width: 64%;
   overflow-x: hidden;
-  overflow-y: scroll;
+  overflow-y: auto;
 }
 
 .containerrightspacer {
@@ -104,7 +104,7 @@
   background-color: black;
 }
 
-@media (max-width: 1250px) { /*mobile*/
+@media (aspect-ratio < 1 / 1) { /*mobile - it's just easier to have all this styling change at 1:1*/
   .textcontainer {
     border-radius: 5vh;
   }

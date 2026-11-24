@@ -1,6 +1,6 @@
 .inner {
   overflow-x: hidden;
-  overflow-y: scroll;
+  overflow-y: auto;
 }
 
 .containerflex { /*flex con tainer for the pokemon containers*/
@@ -22,6 +22,7 @@
   background-image: linear-gradient(40deg,rgba(46, 114, 46, 0.6) 0%, rgba(104, 175, 95, 0.5) 50%, rgba(157, 224, 153, 0.4) 100%), repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(29, 37, 27, 0.2) 2px, rgba(29, 37, 27, 0.25) 4px);
   height: 20vh;
   text-decoration: none;
+  line-height: 1;
 }
 
 .containerwrap a {

@@ -20,10 +20,10 @@ User-agent: Diffbot
 User-agent: DuckAssistBot
 User-agent: FacebookBot
 # User-agent: FriendlyCrawler
-# User-agent: Google-Extended
-# User-agent: GoogleOther
-User-agent: GoogleOther-Image
-User-agent: GoogleOther-Video
+User-agent: Google-Extended
+# User-agent: GoogleOther 
+# User-agent: GoogleOther-Image
+# User-agent: GoogleOther-Video
 User-agent: GPTBot
 # User-agent: iaskspider/2.0
 User-agent: ICC-Crawler
@@ -46,5 +46,9 @@ User-agent: VelenPublicWebCrawler
 User-agent: Webzio-Extended
 User-agent: YouBot
 Disallow: /
+
+User-agent: Googlebot
+Disallow: /*.avif$ 
+# blocks all the avif files
 
 # AINT NO ROBOT TRAININ ON MY SITE
