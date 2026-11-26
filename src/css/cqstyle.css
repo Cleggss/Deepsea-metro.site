@@ -570,6 +570,14 @@ a { /*link styling is so convolluted... you DON'T specify the :visited to be a :
   .content {
     width: 100vw; /*when you're JUST outside of mobile, but this works really well regardless*/
   }
+  
+  .headflex3 {
+    width: 42%;
+  }
+
+  .headflex4 {
+    width: 24%;
+  }
 }
 
 @media (aspect-ratio < 4 / 5) { /*mobile*/
